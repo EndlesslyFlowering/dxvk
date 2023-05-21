@@ -525,7 +525,7 @@ namespace dxvk {
 
     void CopyBufferToImportedPointer();
 
-    static bool forceDisableUpgrade;
+    static bool forceDisableRenderTargetUpgrade;
 
   private:
 
