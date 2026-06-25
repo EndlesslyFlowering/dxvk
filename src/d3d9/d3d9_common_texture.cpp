@@ -75,11 +75,11 @@ namespace dxvk {
 
   #define DEFAULT_BACK_BUFFER_MAPPING                         \
             m_mapping = pDevice->LookupFormat(m_desc.Format); \
-            RenderTargetFormatLogger(m_desc.Format, true)
+            //RenderTargetFormatLogger(m_desc.Format, true)
 
   #define DEFAULT_RENDER_TARGET_MAPPING                       \
             m_mapping = pDevice->LookupFormat(m_desc.Format); \
-            RenderTargetFormatLogger(m_desc.Format)
+            //RenderTargetFormatLogger(m_desc.Format)
 
     if (unlikely(m_desc.IsBackBuffer))
     {
@@ -89,7 +89,9 @@ namespace dxvk {
         if (IsSensibleFormatUpgrade(static_cast<D3DFORMAT>(m_desc.Format), m_device->GetOptions()->upgradeBackBufferTo)) {
           D3D9Format upgradedFormat = D3D9Format(m_device->GetOptions()->upgradeBackBufferTo);
           m_mapping = pDevice->LookupFormat(upgradedFormat);
+#if 0
           RenderTargetFormatLogger(m_desc.Format, true, upgradedFormat);
+#endif
         }
         else {
           DEFAULT_BACK_BUFFER_MAPPING;
@@ -111,7 +113,9 @@ namespace dxvk {
 
           if (upgradedFormat != D3D9Format::Unknown) {
             m_mapping = pDevice->LookupFormat(upgradedFormat);
+#if 0
             RenderTargetFormatLogger(m_desc.Format, false, upgradedFormat);
+#endif
           }
           else {
             DEFAULT_RENDER_TARGET_MAPPING;
